@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<button onclick="login()">Login</button>
+<button onclick="callAPI()">API</button>
+
+<script>
+let token = "";
+
+function login() {
+    fetch("login.php", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/x-www-form-urlencoded"
+        },
+        body: "usuario=admin&clave=123456"
+    })
+    .then(r => r.json())
+    .then(data => {
+        token = data.token;
+        console.log("TOKEN:", token);
+        alert("Login correcto");
+    });
+}
+
+function callAPI() {
+    console.log("TOKEN ACTUAL:", token);
+
+    fetch("clientes.php", {
+        headers: {
+            Authorization: "Bearer " + token
+        }
+    })
+    .then(r => r.text())
+    .then(data => {
+        console.log("RESPUESTA:", data);
+        alert(data);
+    });
+}
+</script>
+
+</body>
+</html>
